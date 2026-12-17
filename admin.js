@@ -183,20 +183,19 @@
       : el('div', { class: 'gq-avatar', text: firstLetter(r.display_name).toUpperCase() });
     const realName = r.review_links ? r.review_links.customer_name : '';
 
+    // pending  → Approve / Reject
+    // approved → Hide from website (kept in Hidden, never deleted)
+    // hidden   → Show on website again
+    // rejected → Approve
+    const button = (text, gold, newStatus) => el('button', {
+      type: 'button', class: `btn ${gold ? 'btn--gold' : 'btn--outline'} btn--sm`, text,
+      onclick: (e) => setStatus(r.id, newStatus, e.currentTarget),
+    });
     const actions = el('div', { class: 'gq-btn-row' });
-    if (r.status !== 'approved') {
-      actions.append(el('button', {
-        type: 'button', class: 'btn btn--gold btn--sm', text: 'Approve',
-        onclick: (e) => setStatus(r.id, 'approved', e.currentTarget),
-      }));
-    }
-    if (r.status !== 'rejected') {
-      actions.append(el('button', {
-        type: 'button', class: 'btn btn--outline btn--sm',
-        text: r.status === 'approved' ? 'Hide from website' : 'Reject',
-        onclick: (e) => setStatus(r.id, 'rejected', e.currentTarget),
-      }));
-    }
+    if (r.status === 'pending') actions.append(button('Approve', true, 'approved'), button('Reject', false, 'rejected'));
+    if (r.status === 'approved') actions.append(button('Hide from website', false, 'hidden'));
+    if (r.status === 'hidden') actions.append(button('Show on website again', true, 'approved'));
+    if (r.status === 'rejected') actions.append(button('Approve', true, 'approved'));
 
     return el('article', { class: 'gq-review' },
       el('div', { class: 'gq-review__head' },
@@ -215,6 +214,7 @@
     const groups = [
       ['pending', 'listPending', 'No reviews waiting.'],
       ['approved', 'listApproved', 'No approved reviews yet.'],
+      ['hidden', 'listHidden', 'No hidden reviews.'],
       ['rejected', 'listRejected', 'No rejected reviews.'],
     ];
     for (const [status, listId, emptyText] of groups) {
