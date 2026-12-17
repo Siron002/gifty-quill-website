@@ -265,6 +265,24 @@
   </section>
 
   <!-- ═══════════════════════════════════════════════
+       SECTION 4B — CUSTOMER REVIEWS
+       Approved reviews load from Supabase (script.js).
+       Stays hidden until there is at least one.
+  ═══════════════════════════════════════════════ -->
+  <section class="reviews" id="reviews" hidden>
+    <div class="container">
+      <div class="section-label">Customer Reviews</div>
+      <h2 class="section-title">Loved by Our<br /><em>Customers</em></h2>
+      <p class="section-sub">Every review here comes from a real Gifty Quill order.</p>
+      <p class="reviews__summary" id="reviewsSummary"></p>
+      <div class="reviews__grid" id="reviewsGrid"></div>
+      <div class="reviews__more">
+        <button type="button" class="btn btn--outline" id="reviewsMore" hidden>Show more reviews</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
        SECTION 5 — READY-MADE & SHOP
   ═══════════════════════════════════════════════ -->
   <section class="readymade" id="readymade">
