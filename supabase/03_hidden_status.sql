@@ -1,7 +1,8 @@
 -- =====================================================================
 -- Gifty Quill — Customer Review System: separate "hidden" state
--- Run ONCE in Supabase Dashboard → SQL Editor (a second run would move
--- any later-rejected reviews into Hidden)
+-- Run in Supabase Dashboard → SQL Editor. If Supabase warns about a
+-- "destructive operation", click "Run this query" (it only replaces the
+-- list of allowed status words; no reviews are deleted).
 --
 --   pending  → waiting for the owner
 --   approved → shown on the website
@@ -9,11 +10,25 @@
 --   rejected → never shown
 -- =====================================================================
 
-alter table public.reviews drop constraint if exists reviews_status_check;
+-- Remove the old status rule, whatever its name is
+do $$
+declare c record;
+begin
+  for c in
+    select conname from pg_constraint
+    where conrelid = 'public.reviews'::regclass
+      and contype = 'c'
+      and pg_get_constraintdef(oid) ilike '%status%'
+  loop
+    execute format('alter table public.reviews drop constraint %I', c.conname);
+  end loop;
+end $$;
+
+-- New rule with "hidden" added
 alter table public.reviews add constraint reviews_status_check
   check (status in ('pending', 'approved', 'hidden', 'rejected'));
 
--- Before this change "Hide from website" saved reviews as 'rejected'.
--- Move those to 'hidden' (on 17 Dec 2026 this was only the owner's own
--- test review — check the Rejected tab before running).
-update public.reviews set status = 'hidden' where status = 'rejected';
+-- Show the result: should list ... 'hidden' ...
+select pg_get_constraintdef(oid) as allowed_status_words
+from pg_constraint
+where conrelid = 'public.reviews'::regclass and conname = 'reviews_status_check';
