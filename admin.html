@@ -28,7 +28,7 @@
     <div class="navbar__inner">
       <a href="/" class="navbar__logo">
         <img src="images/logo.png" alt="Gifty Quill Logo" class="navbar__logo-img" />
-        <span class="ad-tag">Reviews Admin</span>
+        <span class="gq-tag">Reviews Admin</span>
       </a>
       <button type="button" id="signOutBtn" class="btn btn--outline btn--sm" hidden>Sign out</button>
     </div>
@@ -61,19 +61,19 @@
 
     <!-- ═══ Admin app ═══ -->
     <section id="appView" hidden>
-      <nav class="ad-tabs" role="tablist" aria-label="Admin sections">
-        <button type="button" class="ad-tab" role="tab" data-tab="new" aria-selected="true">New link</button>
-        <button type="button" class="ad-tab" role="tab" data-tab="pending" aria-selected="false">Pending<span class="ad-count" id="pendingCount"></span></button>
-        <button type="button" class="ad-tab" role="tab" data-tab="approved" aria-selected="false">Approved</button>
-        <button type="button" class="ad-tab" role="tab" data-tab="rejected" aria-selected="false">Rejected</button>
-        <button type="button" class="ad-tab" role="tab" data-tab="links" aria-selected="false">Links</button>
-        <button type="button" class="ad-tab" role="tab" data-tab="backup" aria-selected="false">Backup</button>
+      <nav class="gq-tabs" role="tablist" aria-label="Admin sections">
+        <button type="button" class="gq-tab" role="tab" data-tab="new" aria-selected="true">New link</button>
+        <button type="button" class="gq-tab" role="tab" data-tab="pending" aria-selected="false">Pending<span class="gq-count" id="pendingCount"></span></button>
+        <button type="button" class="gq-tab" role="tab" data-tab="approved" aria-selected="false">Approved</button>
+        <button type="button" class="gq-tab" role="tab" data-tab="rejected" aria-selected="false">Rejected</button>
+        <button type="button" class="gq-tab" role="tab" data-tab="links" aria-selected="false">Links</button>
+        <button type="button" class="gq-tab" role="tab" data-tab="backup" aria-selected="false">Backup</button>
       </nav>
 
       <div id="appMsg" class="rv-msg rv-msg--error" role="alert"></div>
 
       <!-- New link -->
-      <div class="ad-panel" data-panel="new">
+      <div class="gq-panel" data-panel="new">
         <div class="rv-card">
           <h2 class="rv-title">New review link</h2>
           <p class="rv-text">Make one link per order and send it to the customer on WhatsApp. Each link works only once.</p>
@@ -96,10 +96,10 @@
             </div>
           </form>
 
-          <div id="newResult" class="ad-result" hidden>
+          <div id="newResult" class="gq-result" hidden>
             <span class="rv-label">Link for <span id="resultName"></span></span>
             <input id="resultLink" class="rv-input" type="text" readonly />
-            <div class="ad-btn-row">
+            <div class="gq-btn-row">
               <a id="resultWa" class="btn btn--gold btn--sm" target="_blank" rel="noopener noreferrer">
                 <span class="btn__icon">&#9743;</span> Send on WhatsApp
               </a>
@@ -110,15 +110,15 @@
       </div>
 
       <!-- Review lists -->
-      <div class="ad-panel" data-panel="pending" hidden><div class="ad-list" id="listPending"></div></div>
-      <div class="ad-panel" data-panel="approved" hidden><div class="ad-list" id="listApproved"></div></div>
-      <div class="ad-panel" data-panel="rejected" hidden><div class="ad-list" id="listRejected"></div></div>
+      <div class="gq-panel" data-panel="pending" hidden><div class="gq-list" id="listPending"></div></div>
+      <div class="gq-panel" data-panel="approved" hidden><div class="gq-list" id="listApproved"></div></div>
+      <div class="gq-panel" data-panel="rejected" hidden><div class="gq-list" id="listRejected"></div></div>
 
       <!-- Links -->
-      <div class="ad-panel" data-panel="links" hidden><div class="ad-list" id="listLinks"></div></div>
+      <div class="gq-panel" data-panel="links" hidden><div class="gq-list" id="listLinks"></div></div>
 
       <!-- Backup -->
-      <div class="ad-panel" data-panel="backup" hidden>
+      <div class="gq-panel" data-panel="backup" hidden>
         <div class="rv-card">
           <h2 class="rv-title">Backup</h2>
           <p class="rv-text">The Supabase free plan does not make automatic backups. Download a backup now and then and keep the file safe (for example in Google Drive).</p>

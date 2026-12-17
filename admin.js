@@ -179,11 +179,11 @@
 
   function reviewCard(r) {
     const avatar = r.avatar_path
-      ? el('img', { class: 'ad-avatar', src: PHOTO_URL + r.avatar_path, alt: '' })
-      : el('div', { class: 'ad-avatar', text: firstLetter(r.display_name).toUpperCase() });
+      ? el('img', { class: 'gq-avatar', src: PHOTO_URL + r.avatar_path, alt: '' })
+      : el('div', { class: 'gq-avatar', text: firstLetter(r.display_name).toUpperCase() });
     const realName = r.review_links ? r.review_links.customer_name : '';
 
-    const actions = el('div', { class: 'ad-btn-row' });
+    const actions = el('div', { class: 'gq-btn-row' });
     if (r.status !== 'approved') {
       actions.append(el('button', {
         type: 'button', class: 'btn btn--gold btn--sm', text: 'Approve',
@@ -198,16 +198,16 @@
       }));
     }
 
-    return el('article', { class: 'ad-review' },
-      el('div', { class: 'ad-review__head' },
+    return el('article', { class: 'gq-review' },
+      el('div', { class: 'gq-review__head' },
         avatar,
         el('div', null,
-          el('div', { class: 'ad-name', text: r.display_name }),
-          el('div', { class: 'ad-meta', text: `${r.product} · customer: ${realName} · ${fmtDate(r.created_at)}` }),
-          r.email ? el('div', { class: 'ad-meta', text: `Google: ${r.email} (private)` }) : null)),
-      el('div', { class: 'ad-stars', text: stars(r.rating), 'aria-label': `${r.rating} out of 5 stars` }),
-      el('p', { class: 'ad-body', text: r.body }),
-      r.photo_paths.length ? el('div', { class: 'ad-photos' }, ...r.photo_paths.map(photoThumb)) : null,
+          el('div', { class: 'gq-name', text: r.display_name }),
+          el('div', { class: 'gq-meta', text: `${r.product} · customer: ${realName} · ${fmtDate(r.created_at)}` }),
+          r.email ? el('div', { class: 'gq-meta', text: `Google: ${r.email} (private)` }) : null)),
+      el('div', { class: 'gq-stars', text: stars(r.rating), 'aria-label': `${r.rating} out of 5 stars` }),
+      el('p', { class: 'gq-body', text: r.body }),
+      r.photo_paths.length ? el('div', { class: 'gq-photos' }, ...r.photo_paths.map(photoThumb)) : null,
       actions);
   }
 
@@ -221,7 +221,7 @@
       const items = reviews.filter((r) => r.status === status);
       $(listId).replaceChildren(...(items.length
         ? items.map(reviewCard)
-        : [el('p', { class: 'ad-empty', text: emptyText })]));
+        : [el('p', { class: 'gq-empty', text: emptyText })]));
     }
     const pending = reviews.filter((r) => r.status === 'pending').length;
     $('pendingCount').textContent = pending ? String(pending) : '';
@@ -250,7 +250,7 @@
   function renderLinks() {
     const rows = links.map((l) => {
       const msg = waMessage(l.customer_name, l.product, REVIEW_URL + l.code);
-      const btns = el('div', { class: 'ad-btn-row' });
+      const btns = el('div', { class: 'gq-btn-row' });
       if (!l.used_at) {
         btns.append(
           el('a', {
@@ -262,20 +262,20 @@
             onclick: (e) => copy(msg, e.currentTarget),
           }));
       }
-      return el('div', { class: 'ad-link-row' },
+      return el('div', { class: 'gq-link-row' },
         el('div', null,
-          el('div', { class: 'ad-name' },
+          el('div', { class: 'gq-name' },
             l.customer_name,
             el('span', {
-              class: 'ad-badge' + (l.used_at ? ' ad-badge--used' : ''),
+              class: 'gq-badge' + (l.used_at ? ' gq-badge--used' : ''),
               text: l.used_at ? 'Reviewed' : 'Waiting',
             })),
-          el('div', { class: 'ad-meta', text: `${l.product} · made ${fmtDate(l.created_at)}` })),
+          el('div', { class: 'gq-meta', text: `${l.product} · made ${fmtDate(l.created_at)}` })),
         btns);
     });
     $('listLinks').replaceChildren(...(rows.length
       ? rows
-      : [el('p', { class: 'ad-empty', text: 'No links yet.' })]));
+      : [el('p', { class: 'gq-empty', text: 'No links yet.' })]));
   }
 
   $('newLinkForm').addEventListener('submit', async (e) => {
@@ -339,8 +339,8 @@
   });
 
   /* ─── Tabs ──────────────────────────────────────── */
-  const tabs = document.querySelectorAll('.ad-tab');
-  const panels = document.querySelectorAll('.ad-panel');
+  const tabs = document.querySelectorAll('.gq-tab');
+  const panels = document.querySelectorAll('.gq-panel');
   tabs.forEach((tab) => tab.addEventListener('click', () => {
     const name = tab.dataset.tab;
     tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
